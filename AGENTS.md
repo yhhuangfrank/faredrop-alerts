@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture decisions
+
+- The database backend is for authentication only (`auth.users`): no custom tables, RPCs or `supabase.from()` calls. Why: app data will live in DynamoDB on AWS behind Lambdas, and a second store would diverge.
+- Only the publishable key may appear in browser code; never a service-role key. Why: it bypasses all access rules.
+- Read auth only through the generated client in `src/integrations/supabase/`. Why: the backend will be swapped for a user-owned Supabase project.
+- Signed-in pages live under `src/routes/_authenticated/`, whose layout is the single auth gate; sign-in is `/auth`.
+- React component files are `PascalCase.tsx` (generated `components/ui` and route files excepted); hooks and utilities are camelCase. Why: the user's naming convention.
+- Never commit real emails, names or addresses; use `user@example.com`. Why: git history is permanent and the repo may be public.
