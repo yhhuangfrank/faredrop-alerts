@@ -1,33 +1,19 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 
 import { FareDrop } from "@/components/FareDrop";
 import { Features } from "@/components/Features";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { useSessionUser } from "@/hooks/useSessionUser";
 
 const TITLE = "Flight Price Notifier：機票降價通知";
 const DESCRIPTION =
   "設定航線與目標價，機票降價就通知你。Set a route and a target price — we email you when the fare drops.";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-function Index() {
+export function Index() {
+  usePageMeta({ title: TITLE, description: DESCRIPTION, twitterCard: "summary_large_image" });
   const user = useSessionUser();
 
   return (

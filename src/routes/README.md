@@ -1,21 +1,15 @@
 # Routes
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+Pages of the single-page app. Routing is client-side with React Router, and every route is
+registered by hand in `src/router.ts`; adding a file here does not create a route.
 
-## Conventions
+| File                      | URL                                                         |
+| ------------------------- | ----------------------------------------------------------- |
+| `__root.tsx`              | layout around every page, plus the 404 and error pages      |
+| `index.tsx`               | `/`                                                         |
+| `auth.tsx`                | `/auth` (sign in)                                           |
+| `signup.tsx`              | `/signup`                                                   |
+| `_authenticated/route.ts` | no URL: the auth gate that signed-in pages are nested under |
+| `_authenticated/app.tsx`  | `/app`                                                      |
 
-| File | URL |
-| --- | --- |
-| `index.tsx` | `/` |
-| `about.tsx` | `/about` |
-| `users/index.tsx` | `/users` |
-| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
-| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
-| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
-| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
-| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
-
-`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+Set a page's title and description with `usePageMeta`.

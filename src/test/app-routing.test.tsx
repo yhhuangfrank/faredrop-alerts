@@ -1,17 +1,22 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { matchRoutes } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { routeTree } from "@/routeTree.gen";
+import { routes } from "@/router";
+import { AUTHENTICATED_ROUTE_ID } from "@/routes/_authenticated/route";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+// Match routes without running loaders or rendering: loaders need a network the test run lacks.
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it.each(["/", "/auth", "/signup", "/app"])("matches a page for %s", (path) => {
+    expect(matchRoutes(routes, path)?.at(-1)?.route.path).toBe(path);
+  });
 
-    const matches = router.matchRoutes("/");
+  it("keeps /app behind the auth gate", () => {
+    const ids = matchRoutes(routes, "/app")?.map((match) => match.route.id);
 
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(ids).toContain(AUTHENTICATED_ROUTE_ID);
+  });
+
+  it("falls back to the not found page for unknown paths", () => {
+    expect(matchRoutes(routes, "/nope")?.at(-1)?.route.path).toBe("*");
   });
 });

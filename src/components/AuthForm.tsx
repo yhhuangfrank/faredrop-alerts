@@ -1,5 +1,5 @@
-import { Link, Navigate, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import { FareDrop } from "@/components/FareDrop";
 import { Logo } from "@/components/Logo";
@@ -34,7 +34,6 @@ const COPY = {
 export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
   const copy = COPY[mode];
   const navigate = useNavigate();
-  const hydrated = useHydrated();
   const user = useSessionUser();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,7 +62,7 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
       if (authError) {
         setError(authErrorMessage(authError.code));
       } else if (data.session) {
-        await navigate({ to: "/app", replace: true });
+        await navigate("/app", { replace: true });
       } else {
         // Only reached when the auth backend requires email confirmation.
         setAwaitingConfirmation(true);
@@ -137,7 +136,7 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
                 </p>
               )}
 
-              <Button type="submit" size="lg" className="w-full" disabled={!hydrated || pending}>
+              <Button type="submit" size="lg" className="w-full" disabled={pending}>
                 {pending ? copy.pending : copy.submit}
               </Button>
             </form>

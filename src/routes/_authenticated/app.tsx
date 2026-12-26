@@ -1,32 +1,21 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { supabase } from "@/integrations/supabase/client";
+
+import { useAuthenticatedUser } from "./route";
 
 const TITLE = "儀表板 Dashboard | Flight Price Notifier";
 const DESCRIPTION = "你的航線追蹤儀表板。";
 
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: AppHome,
-});
-
-function AppHome() {
-  const { user } = Route.useRouteContext();
+export function AppHome() {
+  usePageMeta({ title: TITLE, description: DESCRIPTION, noindex: true });
+  const user = useAuthenticatedUser();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [signingOut, setSigningOut] = useState(false);
@@ -41,7 +30,7 @@ function AppHome() {
       toast.error("登出失敗，請再試一次。 Sign out failed. Please try again.");
       return;
     }
-    await navigate({ to: "/auth", replace: true });
+    await navigate("/auth", { replace: true });
   }
 
   return (

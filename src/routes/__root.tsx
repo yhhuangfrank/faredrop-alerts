@@ -1,23 +1,21 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-  type ErrorComponentProps,
-} from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { Link, Outlet, ScrollRestoration, useRevalidator, useRouteError } from "react-router";
 
 import { Toaster } from "@/components/ui/sonner";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { sessionUserQuery } from "@/hooks/useSessionUser";
 import { supabase } from "@/integrations/supabase/client";
 
-import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-function NotFoundComponent() {
+export function NotFound() {
+  usePageMeta({
+    title: "Flight Price Notifier 機票降價通知",
+    description: "設定航線與目標價，機票降價就通知你。",
+    twitterCard: "summary_large_image",
+  });
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -37,11 +35,10 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
+export function RootError() {
+  const error = useRouteError();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportLovableError(error, { boundary: "root_error_boundary" });
   }, [error]);
 
   return (
@@ -53,10 +50,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
+            onClick={() => window.location.reload()}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             重試 / Try again
@@ -73,59 +67,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Flight Price Notifier 機票降價通知" },
-      { name: "description", content: "設定航線與目標價，機票降價就通知你。" },
-      { name: "author", content: "Flight Price Notifier" },
-      { property: "og:title", content: "Flight Price Notifier 機票降價通知" },
-      { property: "og:description", content: "設定航線與目標價，機票降價就通知你。" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Noto+Sans+TC:wght@400..700&display=swap",
-      },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
-});
-
-function RootShell({ children }: { children: ReactNode }) {
-  return (
-    <html lang="zh-Hant" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
+export function RootLayout() {
+  const queryClient = useQueryClient();
+  const { revalidate } = useRevalidator();
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -135,16 +79,17 @@ function RootComponent() {
       } else {
         void queryClient.invalidateQueries();
       }
-      void router.invalidate();
+      // Re-runs the /app gate, so signing out in another tab leaves the page.
+      void revalidate();
     });
     return () => data.subscription.unsubscribe();
-  }, [queryClient, router]);
+  }, [queryClient, revalidate]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+    <>
       <Outlet />
+      <ScrollRestoration />
       <Toaster theme="dark" position="top-center" />
-    </QueryClientProvider>
+    </>
   );
 }
