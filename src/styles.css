@@ -32,7 +32,8 @@
  */
 
 @theme inline {
-  --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-sans: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-brush: "Caveat Brush", "LXGW WenKai TC", "PingFang TC", cursive;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,37 +74,50 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sky: var(--sky);
+  --color-sky-low: var(--sky-low);
+  --color-coral: var(--coral);
+  --color-sunlit: var(--sunlit);
+  --color-sage: var(--sage);
+  --color-olive: var(--olive);
+  --color-post: var(--post);
+  --color-post-shade: var(--post-shade);
+  --color-terracotta: var(--terracotta);
+  --color-floor: var(--floor);
+  --color-roof: var(--roof);
+  --color-facade: var(--facade);
+  --color-facade-shade: var(--facade-shade);
 }
 
-/* Dark-only product: one near-black violet palette for every page. */
+/* Light-only product: a sunlit, hand-inked room. Cream walls, mustard and terracotta, sky outside. */
 :root,
 .dark {
-  color-scheme: dark;
+  color-scheme: light;
   --radius: 0.375rem;
-  --background: oklch(0.135 0.018 295);
-  --foreground: oklch(0.965 0.008 300);
-  --card: oklch(0.178 0.026 295);
-  --card-foreground: oklch(0.965 0.008 300);
+  --background: oklch(0.954 0.063 95);
+  --foreground: oklch(0.206 0.019 70);
+  --card: oklch(0.977 0.037 95);
+  --card-foreground: oklch(0.206 0.019 70);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.735 0.17 299);
-  --primary-foreground: oklch(0.16 0.045 295);
-  --secondary: oklch(0.245 0.042 295);
-  --secondary-foreground: oklch(0.965 0.008 300);
-  --muted: oklch(0.22 0.03 295);
-  --muted-foreground: oklch(0.735 0.03 300);
-  --accent: oklch(0.265 0.055 296);
-  --accent-foreground: oklch(0.965 0.008 300);
-  --destructive: oklch(0.72 0.17 20);
-  --destructive-foreground: oklch(0.16 0.045 20);
-  --border: oklch(0.3 0.04 296);
-  --input: oklch(0.4 0.055 296);
-  --ring: oklch(0.735 0.17 299);
-  --chart-1: oklch(0.735 0.17 299);
-  --chart-2: oklch(0.6 0.2 293);
-  --chart-3: oklch(0.82 0.1 305);
-  --chart-4: oklch(0.5 0.17 290);
-  --chart-5: oklch(0.68 0.12 320);
+  --primary: oklch(0.522 0.149 40);
+  --primary-foreground: oklch(0.977 0.037 95);
+  --secondary: oklch(0.759 0.145 80);
+  --secondary-foreground: oklch(0.206 0.019 70);
+  --muted: oklch(0.912 0.081 95);
+  --muted-foreground: oklch(0.456 0.062 80);
+  --accent: oklch(0.898 0.12 94);
+  --accent-foreground: oklch(0.206 0.019 70);
+  --destructive: oklch(0.466 0.168 28);
+  --destructive-foreground: oklch(0.977 0.037 95);
+  --border: oklch(0.206 0.019 70);
+  --input: oklch(0.206 0.019 70);
+  --ring: oklch(0.522 0.149 40);
+  --chart-1: oklch(0.522 0.149 40);
+  --chart-2: oklch(0.759 0.145 80);
+  --chart-3: oklch(0.75 0.077 227);
+  --chart-4: oklch(0.74 0.111 136);
+  --chart-5: oklch(0.492 0.071 116);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -112,6 +126,20 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+  /* Scene paints, used by the illustrations. */
+  --sky: oklch(0.75 0.077 227);
+  --sky-low: oklch(0.865 0.041 171);
+  --coral: oklch(0.746 0.138 48);
+  --sunlit: oklch(0.906 0.084 84);
+  --sage: oklch(0.74 0.111 136);
+  --olive: oklch(0.492 0.071 116);
+  --post: oklch(0.868 0.133 94);
+  --post-shade: oklch(0.716 0.132 85);
+  --terracotta: oklch(0.657 0.148 46);
+  --floor: oklch(0.387 0.039 80);
+  --roof: oklch(0.613 0.041 94);
+  --facade: oklch(0.88 0.085 88);
+  --facade-shade: oklch(0.747 0.09 83);
 }
 
 @layer base {
@@ -123,13 +151,43 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-optical-sizing: auto;
     line-break: strict;
+  }
+
+  /* Paper grain over the whole page. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .05 .4 .4 0 0 -.34'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
     background-color: var(--color-primary);
     color: var(--color-primary-foreground);
+  }
+}
+
+/*
+ * A panel with a hand-inked outline. The fill and border sit on a pseudo-element so the
+ * #ink-rough filter (defined in index.html) wobbles the edge and never the text.
+ * Set the fill with [--ink-fill:...]; any CSS background works.
+ */
+@utility ink-box {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2.5px solid var(--foreground);
+    border-radius: inherit;
+    background: var(--ink-fill, var(--card));
+    filter: url("#ink-rough");
   }
 }
 

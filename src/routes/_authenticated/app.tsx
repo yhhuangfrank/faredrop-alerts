@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { Logo } from "@/components/Logo";
+import { SleepingCat } from "@/components/SleepingCat";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,7 +36,7 @@ export function AppHome() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b">
+      <header className="border-b-3">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8">
           <Logo />
           <Button variant="outline" onClick={handleSignOut} disabled={signingOut}>
@@ -49,11 +50,12 @@ export function AppHome() {
           Hi {user.email}
         </h1>
 
-        <div className="mt-10 rounded-xl border border-dashed border-input px-6 py-14 sm:px-10 sm:py-20">
+        <div className="relative mt-28 ink-box rounded-2xl px-6 [--ink-fill:linear-gradient(112deg,var(--post)_0_34%,var(--secondary)_34.2%)] py-14 sm:px-10 sm:py-20">
+          <SleepingCat className="absolute -top-19 right-6 w-40 sm:right-14 sm:-top-23 sm:w-48" />
           <p className="max-w-[36em] text-balance text-lg font-semibold leading-relaxed sm:text-xl">
             你的航線追蹤儀表板即將上線 — 下一個里程碑會加上訂閱航線的功能。
           </p>
-          <p lang="en" className="mt-3 max-w-[75ch] leading-relaxed text-muted-foreground">
+          <p lang="en" className="mt-3 max-w-[75ch] leading-relaxed text-foreground/85">
             Your dashboard is coming soon. Route-subscription will be added in the next milestone.
           </p>
         </div>

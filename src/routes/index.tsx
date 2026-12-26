@@ -4,6 +4,7 @@ import { FareDrop } from "@/components/FareDrop";
 import { Features } from "@/components/Features";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Sky, WindowPosts } from "@/components/Sky";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useSessionUser } from "@/hooks/useSessionUser";
@@ -18,7 +19,7 @@ export function Index() {
 
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
-      <header className="sticky top-0 z-10 bg-background/85 backdrop-blur-md">
+      <header className="sticky top-0 z-10 border-b-3 bg-background">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8">
           <Logo />
           <Button asChild>
@@ -32,11 +33,13 @@ export function Index() {
       </header>
 
       <main className="flex-1">
-        <section>
+        <section className="relative isolate border-b-3">
+          <Sky />
+          <WindowPosts />
           <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-12">
             <h1
               lang="en"
-              className="animate-rise-in text-[clamp(3.25rem,11vw,9rem)] font-extrabold leading-[0.92] tracking-[-0.045em]"
+              className="animate-rise-in font-brush text-[clamp(4rem,13vw,10.5rem)] leading-[0.9]"
             >
               <span className="block">Flight Price</span>
               <span className="block">Notifier</span>
@@ -47,7 +50,7 @@ export function Index() {
                   <span className="inline-block">設定航線與目標價，</span>
                   <span className="inline-block">機票降價就通知你</span>
                 </p>
-                <p lang="en" className="mt-2 text-base text-muted-foreground sm:text-lg">
+                <p lang="en" className="mt-2 text-lg sm:text-xl">
                   Set a route and a target price — we email you when the fare drops.
                 </p>
               </div>

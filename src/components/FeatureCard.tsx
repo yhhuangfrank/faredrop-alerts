@@ -20,7 +20,7 @@ export function FeatureCard({
   return (
     <article
       className={cn(
-        "reveal-on-scroll flex flex-col justify-between gap-10 rounded-xl bg-card p-6 text-card-foreground sm:p-8",
+        "reveal-on-scroll flex flex-col justify-between gap-10 ink-box rounded-2xl p-6 text-card-foreground sm:p-8",
         className,
       )}
     >
@@ -28,13 +28,13 @@ export function FeatureCard({
         {children}
       </div>
       <div>
-        <h3 className="text-xl font-bold sm:text-2xl">
+        <h3 className="text-2xl font-bold sm:text-3xl">
           {title}{" "}
-          <span lang="en" className="inline-block text-base font-medium text-muted-foreground">
+          <span lang="en" className="inline-block text-base font-bold text-foreground/80">
             ({titleEn})
           </span>
         </h3>
-        <p className="mt-3 max-w-[34em] text-balance leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-[34em] text-balance text-lg leading-relaxed text-foreground/85">
           {description}
         </p>
       </div>

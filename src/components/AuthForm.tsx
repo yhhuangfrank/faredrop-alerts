@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 
 import { FareDrop } from "@/components/FareDrop";
 import { Logo } from "@/components/Logo";
+import { Sky } from "@/components/Sky";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -82,9 +83,9 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
         </header>
 
         <main className="animate-rise-in mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
-          <h1 className="text-4xl font-bold tracking-tight">
+          <h1 className="text-5xl font-bold">
             {copy.title}{" "}
-            <span lang="en" className="text-xl font-medium text-muted-foreground">
+            <span lang="en" className="font-brush text-3xl font-normal text-muted-foreground">
               {copy.titleEn}
             </span>
           </h1>
@@ -124,14 +125,14 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
                     : {})}
                 />
                 {mode === "signup" && (
-                  <p id="password-hint" className="text-sm text-muted-foreground">
+                  <p id="password-hint" className="text-base text-muted-foreground">
                     至少 8 個字元 / At least 8 characters
                   </p>
                 )}
               </div>
 
               {error && (
-                <p role="alert" className="text-sm leading-relaxed text-destructive">
+                <p role="alert" className="font-bold leading-relaxed text-destructive">
                   {error}
                 </p>
               )}
@@ -142,7 +143,7 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
             </form>
           )}
 
-          <p className="mt-6 text-sm text-muted-foreground">
+          <p className="mt-6 text-base text-muted-foreground">
             {copy.switchText}{" "}
             <Link
               to={copy.switchTo}
@@ -154,7 +155,8 @@ export function AuthForm({ mode }: { mode: keyof typeof COPY }) {
         </main>
       </div>
 
-      <aside className="hidden flex-col justify-between overflow-hidden bg-card pt-24 lg:flex">
+      <aside className="hidden flex-col justify-between relative isolate overflow-hidden border-l-3 pt-24 lg:flex">
+        <Sky />
         <p className="px-12 text-4xl font-bold leading-snug tracking-tight">
           <span className="block">設定航線與目標價，</span>
           <span className="block">機票降價就通知你</span>
