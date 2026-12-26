@@ -33,7 +33,7 @@ use the editor.
 
 - The database backend is for authentication only (`auth.users`): no custom tables, RPCs or `supabase.from()` calls. Why: app data will live in DynamoDB on AWS behind Lambdas, and a second store would diverge.
 - Only the publishable key may appear in browser code; never a service-role key. Why: it bypasses all access rules.
-- Read auth only through the generated client in `src/integrations/supabase/`. Why: the backend will be swapped for a user-owned Supabase project.
+- Read auth only through the single client in `src/integrations/supabase/client.ts`, configured by `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Why: the backend is the user's own Supabase project, not one Lovable provisions, so do not regenerate or repoint it.
 - The app is a static Vite SPA with no server code: React Router routes are registered in `src/router.ts`, and `vercel.json` sends every path to `index.html`.
 - Signed-in pages live under `src/routes/_authenticated/`, whose layout is the single auth gate; sign-in is `/auth`.
 - React component files are `PascalCase.tsx` (generated `components/ui` and route files excepted); hooks and utilities are camelCase. Why: the user's naming convention.
